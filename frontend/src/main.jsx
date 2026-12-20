@@ -20,7 +20,7 @@ const projects = [
     copy: "Plans minimum-cost campus networks with required cables using Prim's algorithm and a custom min-heap.",
     gradient: "orange",
     image: prim,
-    link: null,
+    link: "https://github.com/Truman-Folkers/Campus-Network-Connector",
   },
   {
     title: "LEGv8 Disassembler",
@@ -101,7 +101,7 @@ const allProjects = [
     stack: "Java, Prim's algorithm, custom min-heap",
     year: "2026",
     status: "Finished",
-    link: null,
+    link: "https://github.com/Truman-Folkers/Campus-Network-Connector",
   },
   {
     name: "LEGv8 Disassembler",
@@ -111,7 +111,7 @@ const allProjects = [
     stack: "C, C++, LEGv8 instruction decoding",
     year: "2026",
     status: "Finished",
-    link: null,
+    link: "https://github.com/Truman-Folkers/3210-Programming-Assignment-2",
   },
   {
     name: "LEGv8 Quad Sort",
@@ -121,7 +121,7 @@ const allProjects = [
     stack: "LEGv8 assembly, sorting and merging",
     year: "2026",
     status: "Finished",
-    link: null,
+    link: "https://github.com/Truman-Folkers/SE3210_ProgrammingAssignment1",
   },
 ];
 
