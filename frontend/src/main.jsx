@@ -267,8 +267,8 @@ function Hero() {
           </a>
           <a
             className="pill-button"
-            href="/Truman Folkers Resume [Fall 2026].pdf"
-            download="Truman Folkers Resume [Fall 2026].pdf"
+            href="/Truman Folkers Resume [Spring 2027].pdf"
+            download="Truman Folkers Resume [Spring 2027].pdf"
           >
             resume <ArrowUpRight size={20} />
           </a>
