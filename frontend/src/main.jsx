@@ -3,49 +3,50 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowUpRight, Code2, Mail, Sparkles } from "lucide-react";
 import portrait from "./assets/IMG_2062.jpg";
-import cyai from "./assets/cyai2.png";
-import own from "./assets/Ownaes.png";
-import roomba from "./assets/roomba2.jpeg";
-import trueyou from "./assets/truyou.png";
 import "./styles.css";
 import { createStatus, fetchStatuses, updateStatus } from "./api/statuses";
 import { format, subDays, startOfToday } from "date-fns";
 import { Tooltip } from "react-tooltip";
 import { CircleCheck, CircleX } from "lucide-react";
+import dsm from "./assets/dissasembler.png";
+import prim from "./assets/prim's.png";
+import quad from "./assets/quad_sort.png";
 
 const projects = [
   {
-    title: "CyAI",
+    title: "Campus Network Planner",
     tag: "",
-    type: "Chrome Extension",
-    copy: "An Chrome extension AI agent for ISU student Canvas",
+    type: "Java · Graph Algorithms",
+    copy: "Plans minimum-cost campus networks with required cables using Prim's algorithm and a custom min-heap.",
     gradient: "orange",
-    image: cyai,
-    link: "https://chromewebstore.google.com/detail/cyai/ohikkdmdedaijlbkelldeengpckdmakd?hl=en&authuser=0",
+    image: prim,
+    link: null,
   },
   {
-    title: "Own Aesthetics",
+    title: "LEGv8 Disassembler",
     tag: "",
-    type: "Full-Stack Website",
-    copy: "A polished full-stack medspa website",
+    type: "C / C++ · Systems Programming",
+    copy: "Decodes LEGv8 machine code into assembly and labels valid branch targets.",
     gradient: "green",
-    image: own,
-    link: "https://ownaesthetics.com",
+    image: dsm,
+    link: "https://github.com/Truman-Folkers/3210-Programming-Assignment-2",
   },
   {
-    title: "Roomba MCU",
+    title: "LEGv8 Quad Sort",
     tag: "",
-    type: "Embedded Programming",
-    copy: "Programmed a Roomba from scratch over 16 weeks using an MCU",
+    type: "LEGv8 Assembly",
+    copy: "Implements a four-way sorting workflow with assembly routines for sorting and merging.",
     gradient: "blue",
-    image: roomba,
-    link: "https://github.com/Truman-Folkers/288FinalProj",
+    image: quad,
+    link: "https://github.com/Truman-Folkers/SE3210_ProgrammingAssignment1",
   },
 ];
 
 const allProjects = [
   {
     name: "CyAI",
+    description:
+      "An AI-powered Chrome extension that helps Iowa State students work with Canvas.",
     category: "Chrome extension",
     stack: "React, Node.js, AI tooling",
     year: "2026",
@@ -54,6 +55,8 @@ const allProjects = [
   },
   {
     name: "Own Aesthetics",
+    description:
+      "A polished full-stack website showcasing Own Aesthetics and its medspa services.",
     category: "Full-stack website",
     stack: "React, APIs, responsive UI",
     year: "2025",
@@ -62,6 +65,8 @@ const allProjects = [
   },
   {
     name: "TrueYou",
+    description:
+      "A React Native mobile app prototype presented through a product demo.",
     category: "Mobile App",
     stack: "React Native, product design",
     year: "2026",
@@ -70,6 +75,8 @@ const allProjects = [
   },
   {
     name: "Portfolio Website",
+    description:
+      "A responsive personal portfolio built with React, Vite, and custom CSS.",
     category: "Personal site",
     stack: "React, Vite, CSS",
     year: "2026",
@@ -78,11 +85,43 @@ const allProjects = [
   },
   {
     name: "Embedded Roomba Programming",
+    description:
+      "An embedded C project that programs a Roomba using an MCU and IMU.",
     category: "Embedded Programming",
     stack: "C, MCU, IMU",
     year: "2026",
     status: "Finished",
     link: "https://github.com/Truman-Folkers/288FinalProj",
+  },
+  {
+    name: "Campus Network Planner",
+    description:
+      "Plans minimum-cost campus networks with required cables using Prim's algorithm and a custom min-heap.",
+    category: "Algorithms · Java",
+    stack: "Java, Prim's algorithm, custom min-heap",
+    year: "2026",
+    status: "Finished",
+    link: null,
+  },
+  {
+    name: "LEGv8 Disassembler",
+    description:
+      "Decodes LEGv8 machine code into assembly and labels valid branch targets.",
+    category: "Systems programming",
+    stack: "C, C++, LEGv8 instruction decoding",
+    year: "2026",
+    status: "Finished",
+    link: null,
+  },
+  {
+    name: "LEGv8 Quad Sort",
+    description:
+      "Implements a four-way sorting workflow with assembly routines for sorting and merging.",
+    category: "Assembly programming",
+    stack: "LEGv8 assembly, sorting and merging",
+    year: "2026",
+    status: "Finished",
+    link: null,
   },
 ];
 
@@ -95,6 +134,8 @@ const skills = [
   "mySQL",
   "AWS",
   "Java",
+  "C++",
+  "ASM",
 ];
 
 const radarSkills = [
@@ -102,10 +143,12 @@ const radarSkills = [
   { label: "JavaScript", value: 8.2 },
   { label: "TypeScript", value: 8.5 },
   { label: "Java", value: 8.4 },
-  { label: "Python", value: 6.0 },
+  { label: "Python", value: 7.0 },
   { label: "C#", value: 3.6 },
   { label: "SQL", value: 5.3 },
   { label: "HTML/CSS", value: 9.2 },
+  { label: "C++", value: 2.0 },
+  { label: "ASM", value: 7.0 },
 ];
 
 const maxSkillScore = 10;
@@ -255,9 +298,13 @@ function Projects({ setIsProjectsPage }) {
           <article
             className={`project-card ${project.gradient}`}
             style={{
-              cursor: "pointer",
+              cursor: project.link ? "pointer" : "default",
             }}
-            onClick={() => window.open(project.link, "_blank")}
+            onClick={
+              project.link
+                ? () => window.open(project.link, "_blank")
+                : undefined
+            }
             key={project.title}
           >
             <div className="project-top">
@@ -265,11 +312,23 @@ function Projects({ setIsProjectsPage }) {
               <Code2 size={24} />
             </div>
             <div className="project-shot">
-              <img src={project.image} alt={`${project.title} preview`} />
+              {project.image ? (
+                <img src={project.image} alt={`${project.title} preview`} />
+              ) : (
+                <span className="project-image-placeholder">
+                  Project image coming soon
+                </span>
+              )}
             </div>
             <div className="project-meta">
               <span>{project.tag}</span>
-              <ArrowUpRight size={24} />
+              {project.link ? (
+                <ArrowUpRight size={24} />
+              ) : (
+                <span className="project-link-placeholder">
+                  Link coming soon
+                </span>
+              )}
             </div>
             <h3>{project.title}</h3>
             <p>{project.copy}</p>
@@ -321,6 +380,11 @@ function ProjectIndex() {
               <tr key={project.name}>
                 <td data-label="Project">
                   <strong>{project.name}</strong>
+                  {project.description && (
+                    <span className="project-index-description">
+                      {project.description}
+                    </span>
+                  )}
                 </td>
                 <td data-label="Type">{project.category}</td>
                 <td data-label="Stack">{project.stack}</td>
@@ -329,13 +393,19 @@ function ProjectIndex() {
                   <span className="status-pill">{project.status}</span>
                 </td>
                 <td data-label="Link">
-                  <a
-                    href={project.link}
-                    target={project.link.startsWith("/") ? "_self" : "_blank"}
-                    rel="noreferrer"
-                  >
-                    open <ArrowUpRight size={18} />
-                  </a>
+                  {project.link ? (
+                    <a
+                      href={project.link}
+                      target={project.link.startsWith("/") ? "_self" : "_blank"}
+                      rel="noreferrer"
+                    >
+                      open <ArrowUpRight size={18} />
+                    </a>
+                  ) : (
+                    <span className="project-link-placeholder">
+                      Link coming soon
+                    </span>
+                  )}
                 </td>
               </tr>
             ))}
