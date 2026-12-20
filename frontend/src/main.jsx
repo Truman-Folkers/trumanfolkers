@@ -430,14 +430,13 @@ function StatusPage({ setIsStatusPage }) {
 
   //day column jsx code
   const DayColumn = ({ status }) => {
-    console.log(status);
     return (
       <span
         data-tooltip-id="status-tooltip"
         data-tooltip-content="Status"
         data-tooltip-place="top"
         className={
-          status === 1
+          status === null || status === 1
             ? "day-column-1"
             : status === 2
               ? "day-column-2"
